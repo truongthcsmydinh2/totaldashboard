@@ -1,0 +1,16 @@
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: service-dashboard
+    restart: unless-stopped
+    ports:
+      - "3011:3011"
+    volumes:
+      - dashboard_data:/app/data
+    environment:
+      - NODE_ENV=production
+
+volumes:
+  dashboard_data:
